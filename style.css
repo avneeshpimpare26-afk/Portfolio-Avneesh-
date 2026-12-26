@@ -1,0 +1,45 @@
+:root{--bg:#F3F0E8;--fg:#101820;--muted:#4d5b63;--line:#10182033;--accent:#9c4424;--sage:#B8D8CF;--serif:Newsreader,Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light}
+:root[data-theme=dark]{--bg:#101820;--fg:#F3F0E8;--muted:#aab6bb;--line:#F3F0E833;--accent:#D97757;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--fg);font:1.05rem/1.65 var(--sans)}
+a{color:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header,main,footer{width:min(1180px,100% - 2.5rem);margin:auto}
+.skip{position:absolute;top:-5rem}.skip:focus{top:.5rem;background:var(--bg);z-index:9}
+#progress{position:fixed;inset:0 0 auto;height:3px;background:var(--accent);transform-origin:left;transform:scaleX(0);z-index:8}
+header{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;min-height:4.5rem;border-bottom:1px solid var(--line);z-index:5}
+.mark{font:2rem var(--serif);text-decoration:none}
+nav{display:flex;gap:2rem}nav a{text-decoration:none;padding:.5rem 0}nav a:hover{color:var(--accent)}
+button{font:.85rem var(--mono);background:none;color:inherit;border:1px solid var(--line);padding:.6rem .8rem;cursor:pointer}
+#menu{display:none}
+h1,h2,h3,.statement p{font-family:var(--serif);font-weight:400;line-height:1.02}
+h1{font-size:clamp(4rem,12vw,10rem);letter-spacing:-.045em;margin:.2em 0}
+h2{font-size:clamp(2rem,4vw,3.2rem);margin:0 0 1.5rem}h3{font-size:clamp(1.8rem,3vw,2.6rem);margin:0}
+h2 .mono{display:block;margin-bottom:.8rem}
+.mono,.status{font:.82rem var(--mono);color:var(--accent)}
+.lead{font-size:1.3rem;max-width:34rem}
+section{padding:6rem 0;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:2rem;align-items:center;min-height:calc(100svh - 4.5rem);padding:3rem 0}
+figure{margin:0;text-align:center}svg{width:100%;max-width:25rem;fill:none;stroke:var(--fg)}
+.grid{stroke:var(--line)}.spin{transform-origin:200px 200px;animation:spin 30s linear infinite}.rev{animation-direction:reverse;animation-duration:44s}
+.dot{fill:#D97757;stroke:none}.sage{fill:#6fae9c}.core{fill:var(--sage);stroke:none}
+svg text{font:72px var(--serif);text-anchor:middle;fill:#101820;stroke:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn{display:inline-block;background:var(--fg);color:var(--bg);padding:.8rem 1.4rem;text-decoration:none;margin:0 1rem .6rem 0;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}.link{text-underline-offset:.35em}.link:hover{color:var(--accent)}
+.statement p{font-size:clamp(2.4rem,6vw,5rem);max-width:17ch;margin:0 0 0 auto}
+.split,article{display:grid;grid-template-columns:1fr 2fr;gap:3rem}
+.rows{list-style:none;margin:0;padding:0}.rows li,.rows div{display:grid;grid-template-columns:1fr 1.3fr;gap:1.5rem;padding:1.1rem 0;border-top:1px solid var(--line)}
+.rows b,.rows dt{font:1.45rem var(--serif)}.rows span,dd{color:var(--muted);margin:0}
+article{background:var(--sage);color:#101820;padding:clamp(1.5rem,4vw,3.5rem);margin-bottom:1.5rem;transition:transform .3s}
+article:hover{transform:translateY(-4px)}article .status{color:#101820;border-top:1px solid;padding-top:.8rem}
+.note{font-size:.9rem;border-top:1px solid #10182055;padding-top:1rem}
+.scores{display:flex;flex-wrap:wrap;gap:4rem;border-top:1px solid var(--line)}.scores strong{display:block;font:400 3.5rem var(--serif)}
+.contact h2{font-size:clamp(3rem,9vw,7rem)}
+footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;padding:2rem 0;font:.82rem var(--mono)}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.js .reveal.in{opacity:1;transform:none}
+@media(max-width:760px){
+.hero,.split,article{grid-template-columns:minmax(0,1fr);gap:1.5rem}.rows li,.rows div{grid-template-columns:1fr;gap:.2rem}
+section{padding:4rem 0}h3{overflow-wrap:anywhere}figure svg{max-width:18rem}
+.js #menu{display:inline-block}.js nav{display:none;position:absolute;inset:100% 0 auto;background:var(--bg);flex-direction:column;gap:0;border-bottom:1px solid var(--line)}.js nav.open{display:flex}
+html:not(.js) header{position:static;flex-wrap:wrap}html:not(.js) nav{flex-wrap:wrap;gap:1rem}html:not(.js) #menu,html:not(.js) #theme{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
